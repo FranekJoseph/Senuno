@@ -4,7 +4,7 @@ A round electric vehicle for one standing rider. Four steered wheels let it driv
 
 ![SENUNO](images/hero.png)
 
-Website: WEBSITE_URL
+Website with interactive 3D models: [franekjoseph.github.io/SENUNO](https://franekjoseph.github.io/SENUNO/)
 
 SENUNO is an engineering design. This repository holds the CAD models, the drawings, three circuit boards, the calculations and the circuit simulations.
 
@@ -21,6 +21,10 @@ SENUNO is an engineering design. This repository holds the CAD models, the drawi
 
 All values: [docs/specifications.md](docs/specifications.md).
 
+<img src="images/scale.png" alt="Side view with a 1.80 m rider. The deck is 390 mm above the ground, the display is at 1,564 mm." width="300">
+
+The deck is 390 mm above the ground. The display is at 1,564 mm. The figure is 1.80 m tall.
+
 ## Mechanical design
 
 ![Exploded view](images/exploded.png)
@@ -29,7 +33,7 @@ A 5 mm steel platform carries four identical wheel modules, the battery and the 
 
 ![Wheel module](images/wheel-module.png)
 
-**Wheel module.** Each module drives, steers and measures its own angle. A hollow steel spindle turns in two tapered roller bearings. A 12 V worm gearmotor turns it through a toothed belt. The hub motor hangs in a fork of high-strength steel.
+**Wheel module.** Each module drives, steers and measures its own angle. A hollow steel spindle turns in two tapered roller bearings. A 12 V worm gearmotor (169:1) turns it through a toothed belt with 22 and 60 teeth. The hub motor hangs in a fork of high-strength steel.
 
 **Cable drum.** The hub-motor cable winds and unwinds in a flat drum around the spindle. This allows ±120° between steel stops and needs no slip rings. The usable range is ±110°. A wheel that needs a larger angle turns the other way and reverses its motor.
 
