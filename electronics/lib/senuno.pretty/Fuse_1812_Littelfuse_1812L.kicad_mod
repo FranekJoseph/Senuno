@@ -1,0 +1,133 @@
+(footprint "Fuse_1812_Littelfuse_1812L"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Littelfuse 1812L PTC, pad layout of the 1812L datasheet p.5 (pads 1.78 x 3.15 mm, 3.45 mm apart)")
+	(tags "fuse PTC 1812 Littelfuse 1812L")
+	(property "Reference" "REF**"
+		(at 0 -2.6 0)
+		(layer "F.SilkS")
+		(uuid "4bd6c291-d012-4a18-b0c9-91994b74ad55")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Fuse_1812_Littelfuse_1812L"
+		(at 0 2.6 0)
+		(layer "F.Fab")
+		(uuid "6a44757f-bf7c-4bf3-939f-b921938631d0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7f8454ab-0993-4964-98ad-47c0c69254cb")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2d3cc34c-e996-43ba-a3f3-1cfd0475a239")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.2 -1.72)
+		(end 1.2 -1.72)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7905277b-8dad-4c9e-841c-54e996476ccb")
+	)
+	(fp_line
+		(start -1.2 1.72)
+		(end 1.2 1.72)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "10089138-9594-41db-acbe-20d5714356b6")
+	)
+	(fp_rect
+		(start -3.76 -1.83)
+		(end 3.76 1.83)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "1341ff6e-7803-4a74-9796-3ff58c0b14e1")
+	)
+	(fp_rect
+		(start -2.25 -1.6)
+		(end 2.25 1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "6bd6188a-9ef0-42e8-ad7b-14ad947847e3")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "3536aac6-827c-4b1f-bd7a-bf62b889673d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -2.615 0)
+		(size 1.78 3.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "a51bb950-0134-47f1-be39-9190a1f026f5")
+	)
+	(pad "2" smd roundrect
+		(at 2.615 0)
+		(size 1.78 3.15)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "b02ca024-bb2c-4608-9051-6c2ffbb97ad2")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

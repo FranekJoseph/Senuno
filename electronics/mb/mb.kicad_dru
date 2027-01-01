@@ -1,0 +1,90 @@
+(version 1)
+# Design rules: rigid 2-layer board, 1 oz outer copper, 1.6 mm FR-4.
+# The comment before each rule gives the factory value. A stricter floor is explained there.
+# --- copper features -------------------------------------------------------------------------------------
+# Factory: min trace width/spacing, 1 oz, 1-2 layer "0.10 / 0.10 mm (4 / 4 mil)".
+# Floor 0.127 mm (5 mil): 27 % margin over the factory limit; nothing on these boards needs finer.
+(rule "Factory_track_width_min"
+  (condition "A.Type == 'track'")
+  (constraint track_width (min 0.127mm)))
+(rule "Factory_clearance_min"
+  (constraint clearance (min 0.127mm)))
+# Factory: "SMD pad to pad clearance (different nets) 0.15mm".
+(rule "Factory_pad_to_pad"
+  (condition "A.Type == 'pad' && B.Type == 'pad' && A.Net != B.Net")
+  (constraint clearance (min 0.15mm)))
+# Factory: "Copper clearance from routed board edges: >=0.2 mm"; routed outline tolerance "+-0.2 mm (regular precision)".
+# Floor 0.3 mm so that a worst-case +0.2 mm routing error still leaves 0.1 mm of laminate over the copper.
+(rule "Factory_edge_clearance"
+  (constraint edge_clearance (min 0.3mm)))
+
+# --- vias ---------------------------------------------------------------------------------------------------
+# Factory: min via hole/diameter "0.15/0.25mm"; "0.1 mm or 0.15 mm holes with any via diameter, and 0.2 mm or 0.25 mm
+# holes with via diameter under 0.45 mm, will cost more". Floor: hole 0.3 mm, diameter 0.6 mm = no extra cost,
+# annular ring 0.15 mm.
+(rule "Factory_via_hole_min"
+  (condition "A.Type == 'via'")
+  (constraint hole_size (min 0.3mm)))
+(rule "Factory_via_diameter_min"
+  (condition "A.Type == 'via'")
+  (constraint via_diameter (min 0.6mm)))
+(rule "Factory_via_annular_min"
+  (condition "A.Type == 'via'")
+  (constraint annular_width (min 0.15mm)))
+
+# --- drilled holes ------------------------------------------------------------------------------------------
+# Factory: PTH hole size "2-layer: 0.15 - 6.3 mm" (larger holes are CNC routed, allowed); tolerance "+0.13 / -0.08 mm".
+# Factory: PTH annular ring ">=0.20mm"; for 2-layer 1 oz "recommended 0.25 mm or more, absolute minimum 0.18 mm".
+(rule "Factory_pth_annular_min"
+  (condition "A.Type == 'pad' && A.Pad_Type == 'Through-hole'")
+  (constraint annular_width (min 0.2mm)))
+(rule "Factory_pth_hole_min"
+  (condition "A.Type == 'pad' && A.Pad_Type == 'Through-hole'")
+  (constraint hole_size (min 0.3mm)))
+# Factory: "Min. Non-plated holes 0.50mm".
+(rule "Factory_npth_min"
+  (condition "A.Type == 'pad' && A.Pad_Type == 'NPTH, mechanical'")
+  (constraint hole_size (min 0.5mm)))
+# Factory: hole-to-hole "Via: 0.2mm", "Pad: 0.45mm" (edge to edge).
+(rule "Factory_hole_to_hole_via"
+  (constraint hole_to_hole (min 0.2mm)))
+(rule "Factory_hole_to_hole_pad"
+  (condition "A.Type == 'pad' && B.Type == 'pad'")
+  (constraint hole_to_hole (min 0.45mm)))
+# Factory: NPTH to track 0.2 mm. Applied to every hole edge against copper of another net.
+(rule "Factory_hole_to_copper"
+  (constraint hole_clearance (min 0.2mm)))
+# Factory: plated slot minimum width "2-layer: 0.5mm".
+(rule "Factory_plated_slot_min"
+  (condition "A.Type == 'pad' && A.Pad_Type == 'Through-hole' && A.Hole_Size_X != A.Hole_Size_Y")
+  (constraint hole_size (min 0.5mm)))
+
+# --- solder mask --------------------------------------------------------------------------------------------
+# Factory: "Soldermask bridge 0.10mm"; min pad spacing for a bridge 0.10 mm (green). KiCad checks bridges with
+# solder_mask_bridge (severity error in the project template); the expansion stays KiCad's 0 / footprint value.
+
+# --- silkscreen ---------------------------------------------------------------------------------------------
+# Factory: line width ">=0.15mm"; character height "40 mil (1.0mm)"; "Minimum Distance Between Pad and Silkscreen is 0.15mm".
+(rule "Factory_silk_text"
+  (layer "?.Silkscreen")
+  (condition "A.Type == 'text' || A.Type == 'Text' || A.Type == 'Field'")
+  (constraint text_height (min 1.0mm))
+  (constraint text_thickness (min 0.15mm)))
+(rule "Factory_silk_to_pad"
+  (layer "?.Silkscreen")
+  (constraint silk_clearance (min 0.15mm)))
+
+# --- MB board rules, stricter than the factory block ---
+# HV nets (worst calculated voltage to GND: 45.8 V, the clamp peak):
+#   VBUS, CL_DRAIN (clamp), LOOP_A, LOOP_B (e-stop loop, pack-referenced), CHG (charger sense, H6 pin 8).
+# Between any HV net and any other net up to 45.8 V: IPC-2221B table 6-1, B2 (external, uncoated), 31-50 V: 0.6 mm.
+# Default clearance 0.2 mm (the project's Default net class; the Factory 0.127 floor rule above would otherwise override
+# it) and 0.3 mm from any pour to another net (the zones' own clearance, likewise overridden).
+(rule "MB_default_0p2"
+  (constraint clearance (min 0.2mm)))
+(rule "MB_pour_0p3"
+  (condition "A.Type == 'zone' || B.Type == 'zone'")
+  (constraint clearance (min 0.3mm)))
+(rule "MB_hv_0p6"
+  (condition "A.NetName == 'VBUS' || A.NetName == 'CL_DRAIN' || A.NetName == 'LOOP_A' || A.NetName == 'LOOP_B' || A.NetName == 'CHG' || B.NetName == 'VBUS' || B.NetName == 'CL_DRAIN' || B.NetName == 'LOOP_A' || B.NetName == 'LOOP_B' || B.NetName == 'CHG'")
+  (constraint clearance (min 0.6mm)))
