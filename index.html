@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENUNO</title>
+<meta name="description" content="SENUNO: a round standing vehicle, 680 mm in diameter, on four wheels that are each driven and steered on their own.">
+<meta name="theme-color" content="#07080A">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/SourceSans3-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SourceSans3-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.bundle.min.js" } }</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wm" viewBox="0 0 762 104"><path fill="currentColor" d="M32 0L106 0L106 19L32 19ZM0 0L22 0L22 47L0 47ZM32 42L74 42L74 61L32 61ZM84 57L106 57L106 104L84 104ZM0 85L74 85L74 104L0 104ZM122 0L144 0L144 104L122 104ZM154 0L228 0L228 19L154 19ZM154 42L192 42L192 61L154 61ZM154 85L228 85L228 104L154 104ZM244 0L266 0L266 104L244 104ZM273 32L288 17L344 73L329 88ZM351 0L373 0L373 104L351 104ZM389 0L411 0L411 104L389 104ZM421 85L463 85L463 104L421 104ZM473 0L495 0L495 104L473 104ZM511 0L533 0L533 104L511 104ZM540 32L555 17L611 73L596 88ZM618 0L640 0L640 104L618 104ZM656 0L678 0L678 104L656 104ZM688 0L730 0L730 19L688 19ZM688 85L730 85L730 104L688 104ZM740 0L762 0L762 104L740 104Z"/></symbol></svg>
+<canvas id="stage" aria-hidden="true"></canvas>
+<svg id="over" aria-hidden="true"></svg>
+
+<header id="head">
+  <a class="wm" href="#s1" aria-label="SENUNO, to the top"><svg viewBox="0 0 762 104" aria-hidden="true"><use href="#wm"/></svg></a>
+  <span id="secname" aria-hidden="true">Overview</span>
+</header>
+<nav id="nums" aria-label="Sections"></nav>
+<p id="pno" aria-hidden="true">//01</p>
+
+<main>
+<section class="step hero" id="s1" data-name="Overview" data-len="170">
+  <div class="pin">
+    <img class="still" alt="The whole vehicle: a round deck, a steering post and the wheels below the skirt">
+    <div class="copy">
+      <h1><svg class="mark" viewBox="0 0 762 104" role="img" aria-label="SENUNO"><use href="#wm"/></svg></h1>
+      <p class="lead">A round standing vehicle on four identical wheel units. Each unit drives and steers on its own, so the vehicle drives, moves sideways and turns on the spot.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bleed left">
+  <picture><source media="(max-aspect-ratio: 9/10)" srcset="img/bleed-yoke-p.webp"><img src="img/bleed-yoke.webp" alt="The yoke with two grips, the display above it and the red stop button on the post" loading="lazy" decoding="async"></picture>
+  <p>The yoke steers by wire. Its angle goes to the main board over CAN. Two thumb levers set drive and brake, and the red button stops the vehicle in hardware.</p>
+</section>
+<section class="bleed right">
+  <picture><source media="(max-aspect-ratio: 9/10)" srcset="img/bleed-low-p.webp"><img src="img/bleed-low.webp" alt="The aluminium skirt and the wheels seen from just above the ground" loading="lazy" decoding="async"></picture>
+  <p>Four 250 W hub motors carry and drive the vehicle. The skirt is rolled from 3 mm aluminium and ends 177 mm above the ground, so that every wheel can turn under it.</p>
+</section>
+
+<section class="step white" id="s2" data-name="Size" data-len="210">
+  <div class="pin">
+    <img class="still" alt="The vehicle from the side">
+    <div class="copy">
+      <h2>Size</h2>
+      <p>The deck is a 680 mm circle, 390 mm above the ground. The yoke stands on one post at the front edge. All four wheels stay inside the circle at every steering angle.</p>
+      <table class="vals"><tbody>
+        <tr><th scope="row">Diameter</th><td>680 mm</td></tr>
+        <tr><th scope="row">Height to the display</th><td>1,564 mm</td></tr>
+        <tr><th scope="row">Mass</th><td>93 kg, calculated</td></tr>
+        <tr><th scope="row">Rider</th><td>up to 98 kg</td></tr>
+        <tr><th scope="row">Top speed</th><td>9.5 km/h</td></tr>
+        <tr><th scope="row">Battery</th><td>36 V, 432 Wh, 30 cells 21700</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="step white drag" id="s3" data-name="Assembly" data-len="520">
+  <div class="pin">
+    <img class="still" alt="The vehicle taken apart along its vertical axis">
+    <div class="copy">
+      <h2>Assembly</h2>
+      <p>The vehicle is built in layers around one vertical axis. A laser-cut steel platform, 5 mm thick, carries the four wheel units, the battery and the electronics.</p>
+      <p>The deck rests on four posts on the platform. It carries the rider without loading the electronics below.</p>
+      <p class="cap left">Scroll to take it apart. Drag to turn it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="step white drag" id="s4" data-name="Wheel unit" data-len="420">
+  <div class="pin">
+    <img class="still" alt="One wheel unit cut through its steering axis">
+    <div class="copy">
+      <h2>Wheel unit</h2>
+      <p>A hollow 42CrMo4 spindle turns in two preloaded tapered roller bearings. They take the wheel load and the tilting moment in an aluminium housing 51 mm high.</p>
+      <p>A 12 V worm gearmotor steers through a toothed belt. The worm gear is self-locking, so the wheel keeps its angle without current.</p>
+      <table class="vals"><tbody>
+        <tr><th scope="row">Drive</th><td>250 W hub motor, 200 mm tyre</td></tr>
+        <tr><th scope="row">Steering</th><td>worm 169:1, belt 22:60, ±110°</td></tr>
+        <tr><th scope="row">Bearings</th><td>2 × SKF 32007 X</td></tr>
+        <tr><th scope="row">Mass</th><td>12.4 kg per unit, calculated</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="step white" id="s5" data-name="Cable drum" data-len="190">
+  <div class="pin">
+    <img class="still" alt="The cable drum from above with the cable wound as a flat spiral">
+    <div class="copy">
+      <h2>Cable drum</h2>
+      <p>Motor power and hall signals reach the turning wheel through one 12-core cable, 9.5 mm thick. It lies in the drum as a flat spiral and runs down through the spindle.</p>
+      <p>Steering winds the spiral tighter or opens it. Its length stays the same, so no slip ring is needed.</p>
+      <div class="ctl"><label for="drum">Steering angle <output id="drumv">0°</output></label>
+      <input id="drum" type="range" min="-110" max="110" step="1" value="0"></div>
+      <table class="vals" aria-live="off"><tbody>
+        <tr><th scope="row">Turns in the drum</th><td id="dturn"></td></tr>
+        <tr><th scope="row">Cable in the drum</th><td id="dlen"></td></tr>
+        <tr><th scope="row">Hub and wall</th><td>Ø80 and Ø197 mm</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="step white flow" id="s6" data-name="Steering">
+  <div class="two">
+    <div class="copy">
+      <h2>Steering</h2>
+      <p>The main board turns one yoke movement into four wheel angles. Every wheel stands at a right angle to the line towards the turning centre, so the tyres roll without scrubbing.</p>
+      <p>A unit turns ±110° from its own middle. Where the target lies outside, the wheel takes the opposite angle and runs backwards.</p>
+      <div class="tries" id="modes" role="group" aria-label="Steering mode"></div>
+      <div class="ctl" id="kctl"><label for="kap">Yoke <output id="kapv"></output></label>
+      <input id="kap" type="range" min="-2" max="2" step="0.02" value="1.6"></div>
+      <p class="note" id="modenote" aria-live="polite"></p>
+    </div>
+    <figure class="plan">
+      <svg id="plan" viewBox="-760 -470 1520 940" role="img" aria-label="Plan view of the four wheels"></svg>
+      <figcaption>Figure 6.1 - Plan view, front at the top, with the turning centre</figcaption>
+      <table class="grid" id="angles"><thead><tr><th scope="col">Wheel</th><th scope="col">Direction on the vehicle</th><th scope="col">Angle in the unit</th><th scope="col">Motor</th></tr></thead><tbody></tbody></table>
+    </figure>
+  </div>
+</section>
+
+<section class="step white flow" id="s7" data-name="Electronics">
+  <div class="copy wide">
+    <h2>Electronics</h2>
+    <p>Three custom boards control the vehicle. The main board reads the yoke and sends targets. One wheel board per unit steers the wheel. The power switch connects the battery.</p>
+  </div>
+  <div class="boards" id="boards"></div>
+  <p class="cap">Figure 7.1 - The three boards at one scale (render)</p>
+  <div class="two even">
+    <div>
+      <h3>One cycle, 20 ms</h3>
+      <p>All controllers share one CAN bus at 500 kbit/s. The main board sends six frames every 20 ms: its state, the four wheel angles and one current for each motor.</p>
+      <div id="can"></div>
+      <p class="cap">Figure 7.2 - Frames of one cycle, drawn to scale in time</p>
+    </div>
+    <div>
+      <h3>Emergency stop</h3>
+      <p>The red button acts in hardware and holds the main board in reset. Without commands the motor controllers brake on their own after 150 ms. Then a timer opens the power switch.</p>
+      <div id="estop"></div>
+      <p class="cap">Figure 7.3 - From the button to the open power switch</p>
+    </div>
+  </div>
+  <div id="path"></div>
+  <p class="cap">Figure 7.4 - Commands in blue, power in black</p>
+</section>
+
+<section class="step white flow" id="s8" data-name="Calculations">
+  <div class="copy wide">
+    <h2>Calculations</h2>
+    <p>Three results that set a part or a limit. The drum and the brake are calculated, the power switch is simulated with the models of the chip makers.</p>
+  </div>
+  <div class="three" id="charts"></div>
+</section>
+
+<section class="step end" id="s9" data-name="Files" data-len="130">
+  <div class="pin">
+    <img class="still" alt="The whole vehicle">
+    <div class="copy">
+      <h2>Files</h2>
+      <p>The repository holds the STEP assemblies, drawings, KiCad projects, production files and the calculation scripts.</p>
+      <p class="links"><a href="https://github.com/FranekJoseph/SENUNO">SENUNO on GitHub</a><a href="files/SENUNO.pdf">Two pages as PDF</a></p>
+      <p class="note credits">Franciszek Józefczuk<br>Typeface Source Sans 3 (OFL 1.1). 3D display three.js (MIT).</p>
+    </div>
+  </div>
+</section>
+</main>
+<noscript><p class="noscript">This page needs JavaScript for its 3D scenes.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
