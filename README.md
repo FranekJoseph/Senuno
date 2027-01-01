@@ -4,7 +4,7 @@ A round electric vehicle for one standing rider. Four steered wheels let it driv
 
 ![SENUNO](images/hero.png)
 
-Website with interactive 3D models: [franekjoseph.github.io/SENUNO](https://franekjoseph.github.io/SENUNO/)
+Website with interactive 3D models: [franekjoseph.github.io/Senuno](https://franekjoseph.github.io/Senuno/)
 
 SENUNO is an engineering design. This repository holds the CAD models, the drawings, three circuit boards, the calculations and the circuit simulations.
 
