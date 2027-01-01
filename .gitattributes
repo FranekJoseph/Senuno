@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# CAD exchange and fabrication files: kept byte for byte, no text diffs
+*.step -text -diff
+*.stl binary
+*.dxf -text -diff
+electronics/*/gerbers/** -text -diff
+
+*.pdf binary
+*.png binary
+*.jpg binary
