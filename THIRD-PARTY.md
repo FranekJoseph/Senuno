@@ -14,7 +14,7 @@ The project footprints in `electronics/lib/senuno.pretty` follow the land patter
 
 | What | Used for | Where to get it |
 |---|---|---|
-| SPICE model of the VOM1271 | Simulation of the power switch | Vishay, https://www.vishay.com/en/product/83469/ |
+| SPICE model of the VOM1271 | Simulation of the power switch | Vishay, https://www.vishay.com/ |
 | SPICE model of the IPB017N10N5LF (OptiMOS 5 Linear FET) | Simulation of the power switch | Infineon, https://www.infineon.com/ |
 | CAD model of the steering gearmotor | Clearance checks in the wheel module. The assembly leaves this body out | the motor supplier |
 | ngspice | Circuit simulation | ships with KiCad, https://ngspice.sourceforge.io/ |
